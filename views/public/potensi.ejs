@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Potensi Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Potensi Desa</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <% if (potensi.length === 0) { %>
+        <p class="text-muted text-center">Belum ada data potensi desa.</p>
+      <% } %>
+      <% potensi.forEach(function(item) { %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card-ds">
+            <% if (item.foto) { %>
+              <img src="/uploads/potensi/<%= item.foto %>" class="card-ds-img" alt="<%= item.nama %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-tree-fill"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <span class="card-ds-cat"><%= item.kategori %></span>
+              <h5 class="card-ds-title"><%= item.nama %></h5>
+              <p class="card-ds-desc"><%= item.deskripsi || '' %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

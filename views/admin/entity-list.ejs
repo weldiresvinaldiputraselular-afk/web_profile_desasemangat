@@ -1,0 +1,61 @@
+<%- include('../partials/admin-header') %>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h5><i class="bi <%= entity.icon %> me-1"></i> Kelola <%= entity.label %></h5>
+    <% if (!entity.noCreate) { %>
+      <a href="/admin/<%= entityKey %>/create" class="btn btn-forest btn-sm px-3"><i class="bi bi-plus-lg"></i> Tambah <%= entity.label %></a>
+    <% } %>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-admin align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <% entity.fields.filter(f => f.type !== 'textarea').slice(0, 5).forEach(function(f) { %>
+            <th><%= f.label %></th>
+          <% }); %>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (rows.length === 0) { %>
+          <tr><td colspan="10" class="text-center text-muted py-4">Belum ada data <%= entity.label.toLowerCase() %>.</td></tr>
+        <% } %>
+        <% rows.forEach(function(row, idx) { %>
+          <tr>
+            <td><%= idx + 1 %></td>
+            <% entity.fields.filter(f => f.type !== 'textarea').slice(0, 5).forEach(function(f) { %>
+              <td>
+                <% if (f.type === 'image') { %>
+                  <% if (row[f.name]) { %>
+                    <img src="/uploads/<%= f.folder %>/<%= row[f.name] %>" class="thumb-admin" alt="">
+                  <% } else { %>
+                    <div class="thumb-admin-placeholder"><i class="bi bi-image"></i></div>
+                  <% } %>
+                <% } else if (f.type === 'pdf') { %>
+                  <% if (row[f.name]) { %>
+                    <a href="/uploads/<%= f.folder %>/<%= row[f.name] %>" target="_blank" class="btn btn-action btn-edit"><i class="bi bi-file-earmark-pdf"></i></a>
+                  <% } else { %> - <% } %>
+                <% } else if (f.type === 'select' && f.name === 'status') { %>
+                  <span class="badge <%= row[f.name] === 'Baru' ? 'badge-status-baru' : (row[f.name] === 'Diproses' ? 'badge-status-diproses' : 'badge-status-selesai') %>"><%= row[f.name] %></span>
+                <% } else { %>
+                  <%= row[f.name] !== null && row[f.name] !== undefined ? String(row[f.name]).substring(0, 60) : '-' %>
+                <% } %>
+              </td>
+            <% }); %>
+            <td class="text-end">
+              <a href="/admin/<%= entityKey %>/edit/<%= row.id %>" class="btn btn-action btn-edit" title="Edit"><i class="bi bi-pencil-fill"></i></a>
+              <form action="/admin/<%= entityKey %>/delete/<%= row.id %>" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                <button type="submit" class="btn btn-action btn-delete" title="Hapus"><i class="bi bi-trash-fill"></i></button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

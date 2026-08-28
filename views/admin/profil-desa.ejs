@@ -1,0 +1,58 @@
+<%- include('../partials/admin-header') %>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h5><i class="bi bi-house-fill me-1"></i> Profil Desa</h5>
+  </div>
+
+  <form action="/admin/profil-desa" method="POST" enctype="multipart/form-data" class="form-ds">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label">Sejarah Desa</label>
+        <textarea name="sejarah" class="form-control" rows="5"><%= row.sejarah || '' %></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Visi</label>
+        <textarea name="visi" class="form-control" rows="3"><%= row.visi || '' %></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Misi (satu baris = satu poin)</label>
+        <textarea name="misi" class="form-control" rows="3"><%= row.misi || '' %></textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Luas Wilayah</label>
+        <input type="text" name="luas_wilayah" class="form-control" value="<%= row.luas_wilayah || '' %>" placeholder="cth: 12,5 km²">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Jumlah Dusun</label>
+        <input type="text" name="jumlah_dusun" class="form-control" value="<%= row.jumlah_dusun || '' %>" placeholder="cth: 4 Dusun">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Foto Desa</label>
+        <input type="file" name="foto" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+        <% if (row.foto) { %><img src="/uploads/profil/<%= row.foto %>" class="current-file-preview" alt="Foto desa saat ini"><% } %>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Batas Utara</label>
+        <input type="text" name="batas_utara" class="form-control" value="<%= row.batas_utara || '' %>">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Batas Selatan</label>
+        <input type="text" name="batas_selatan" class="form-control" value="<%= row.batas_selatan || '' %>">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Batas Timur</label>
+        <input type="text" name="batas_timur" class="form-control" value="<%= row.batas_timur || '' %>">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Batas Barat</label>
+        <input type="text" name="batas_barat" class="form-control" value="<%= row.batas_barat || '' %>">
+      </div>
+    </div>
+    <div class="mt-4">
+      <button type="submit" class="btn btn-forest px-4 py-2"><i class="bi bi-save-fill me-1"></i> Simpan Profil Desa</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

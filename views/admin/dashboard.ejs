@@ -1,0 +1,99 @@
+<%- include('../partials/admin-header') %>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-newspaper"></i></div>
+      <div><h3><%= counts.berita %></h3><p>Berita</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-shop"></i></div>
+      <div><h3><%= counts.umkm %></h3><p>UMKM</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-tree-fill"></i></div>
+      <div><h3><%= counts.wisata %></h3><p>Wisata</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card gold">
+      <div class="widget-icon"><i class="bi bi-megaphone-fill"></i></div>
+      <div><h3><%= pengaduanBaru %></h3><p>Pengaduan Baru</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-tree-fill"></i></div>
+      <div><h3><%= counts.potensi %></h3><p>Potensi Desa</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-images"></i></div>
+      <div><h3><%= counts.galeri %></h3><p>Galeri</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+      <div><h3><%= counts.dokumen %></h3><p>Dokumen Publik</p></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="widget-card">
+      <div class="widget-icon"><i class="bi bi-people-fill"></i></div>
+      <div><h3><%= Number(penduduk.jumlah_total || 0).toLocaleString('id-ID') %></h3><p>Jumlah Penduduk (<%= penduduk.tahun || '-' %>)</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h5><i class="bi bi-megaphone-fill me-1"></i> Pengaduan Terbaru</h5>
+        <a href="/admin/pengaduan" class="btn btn-outline-forest btn-sm">Lihat Semua (<%= pengaduanTotal %>)</a>
+      </div>
+      <% if (pengaduanTerbaru.length === 0) { %>
+        <p class="text-muted mb-0">Belum ada pengaduan masuk.</p>
+      <% } %>
+      <% pengaduanTerbaru.forEach(function(p) { %>
+        <div class="d-flex justify-content-between align-items-start border-bottom py-2">
+          <div>
+            <strong><%= p.nama_pelapor %></strong>
+            <p class="card-ds-meta mb-0"><%= (p.isi_pengaduan || '').substring(0, 60) %>...</p>
+          </div>
+          <span class="badge <%= p.status === 'Baru' ? 'badge-status-baru' : (p.status === 'Diproses' ? 'badge-status-diproses' : 'badge-status-selesai') %>"><%= p.status %></span>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h5><i class="bi bi-newspaper me-1"></i> Berita Terbaru</h5>
+        <a href="/admin/berita" class="btn btn-outline-forest btn-sm">Kelola Berita</a>
+      </div>
+      <% if (beritaTerbaru.length === 0) { %>
+        <p class="text-muted mb-0">Belum ada berita.</p>
+      <% } %>
+      <% beritaTerbaru.forEach(function(b) { %>
+        <div class="d-flex justify-content-between align-items-start border-bottom py-2">
+          <div>
+            <strong><%= b.judul %></strong>
+            <p class="card-ds-meta mb-0"><%= new Date(b.tanggal).toLocaleDateString('id-ID') %></p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,59 @@
+<%- include('../partials/admin-header') %>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h5><i class="bi <%= entity.icon %> me-1"></i> <%= mode === 'create' ? 'Tambah' : 'Edit' %> <%= entity.label %></h5>
+    <a href="/admin/<%= entityKey %>" class="btn btn-outline-forest btn-sm"><i class="bi bi-arrow-left"></i> Kembali</a>
+  </div>
+
+  <form action="/admin/<%= entityKey %>/<%= mode === 'create' ? 'create' : 'edit/' + row.id %>" method="POST" enctype="multipart/form-data" class="form-ds">
+    <div class="row g-3">
+      <% entity.fields.forEach(function(f) { %>
+        <% const isReadonly = entity.readonlyFields && entity.readonlyFields.includes(f.name); %>
+        <div class="col-md-<%= (f.type === 'textarea') ? 12 : 6 %>">
+          <label class="form-label"><%= f.label %> <% if (f.required) { %><span class="text-danger">*</span><% } %></label>
+
+          <% if (f.type === 'textarea') { %>
+            <textarea name="<%= f.name %>" class="form-control" rows="4" <%= f.required ? 'required' : '' %> <%= isReadonly ? 'readonly' : '' %>><%= row[f.name] || '' %></textarea>
+
+          <% } else if (f.type === 'select') { %>
+            <select name="<%= f.name %>" class="form-select" <%= f.required ? 'required' : '' %> <%= isReadonly ? 'disabled' : '' %>>
+              <% f.options.forEach(function(opt) { %>
+                <option value="<%= opt %>" <%= row[f.name] === opt ? 'selected' : '' %>><%= opt %></option>
+              <% }); %>
+            </select>
+
+          <% } else if (f.type === 'image' || f.type === 'pdf') { %>
+            <input type="file" name="<%= f.name %>" class="form-control" accept="<%= f.type === 'image' ? '.jpg,.jpeg,.png,.webp' : '.pdf' %>" <%= (mode === 'create' && f.requiredOnCreate) ? 'required' : '' %>>
+            <small class="text-muted d-block mt-1">
+              <%= f.type === 'image' ? 'Format: JPG, JPEG, PNG, WEBP (maks. 5MB)' : 'Format: PDF (maks. 5MB)' %>
+              <% if (mode === 'edit') { %>. Kosongkan jika tidak ingin mengganti file.<% } %>
+            </small>
+            <% if (mode === 'edit' && row[f.name]) { %>
+              <% if (f.type === 'image') { %>
+                <img src="/uploads/<%= f.folder %>/<%= row[f.name] %>" class="current-file-preview" alt="File saat ini">
+              <% } else { %>
+                <a href="/uploads/<%= f.folder %>/<%= row[f.name] %>" target="_blank" class="d-inline-block mt-2"><i class="bi bi-file-earmark-pdf"></i> Lihat file saat ini</a>
+              <% } %>
+            <% } %>
+
+          <% } else { %>
+            <input type="<%= f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : 'text') %>"
+                   name="<%= f.name %>"
+                   class="form-control"
+                   value="<%= row[f.name] !== undefined && row[f.name] !== null ? (f.type === 'date' && row[f.name] ? String(row[f.name]).substring(0,10) : row[f.name]) : '' %>"
+                   <%= f.required ? 'required' : '' %>
+                   <%= isReadonly ? 'readonly' : '' %>>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-forest px-4 py-2"><i class="bi bi-save-fill me-1"></i> Simpan</button>
+      <a href="/admin/<%= entityKey %>" class="btn btn-outline-forest px-4 py-2">Batal</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

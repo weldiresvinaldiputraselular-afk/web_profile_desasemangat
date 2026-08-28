@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Pemerintahan Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Pemerintahan Desa</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center section-header">
+      <span class="section-tag">Struktur Organisasi</span>
+      <h2 class="section-title">Perangkat Desa Semangat</h2>
+      <p class="section-desc mx-auto">Berikut adalah jajaran perangkat Desa Semangat yang bertugas melayani masyarakat.</p>
+    </div>
+    <div class="row g-4">
+      <% if (perangkat.length === 0) { %>
+        <p class="text-muted text-center">Data perangkat desa belum tersedia.</p>
+      <% } %>
+      <% perangkat.forEach(function(item) { %>
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card-ds text-center">
+            <% if (item.foto) { %>
+              <img src="/uploads/perangkat/<%= item.foto %>" class="card-ds-img" style="height:230px;" alt="<%= item.nama %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder" style="height:230px;"><i class="bi bi-person-fill"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <h6 class="card-ds-title mb-1"><%= item.nama %></h6>
+              <p class="card-ds-cat"><%= item.jabatan %></p>
+              <p class="card-ds-meta mb-0"><%= item.periode || '' %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

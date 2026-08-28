@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Pelayanan Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Pelayanan</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Kemudahan Akses</span>
+      <h2 class="section-title">Layanan Administrasi Desa Semangat</h2>
+      <p class="section-desc">Berikut adalah jenis-jenis pelayanan administrasi yang dapat diajukan oleh masyarakat Desa Semangat beserta syarat dan prosedurnya.</p>
+    </div>
+
+    <% if (layanan.length === 0) { %>
+      <p class="text-muted text-center">Belum ada data layanan.</p>
+    <% } %>
+
+    <div class="accordion accordion-ds" id="accordionLayanan">
+      <% layanan.forEach(function(item, idx) { %>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button <%= idx !== 0 ? 'collapsed' : '' %>" type="button" data-bs-toggle="collapse" data-bs-target="#layanan<%= item.id %>">
+              <i class="bi bi-file-earmark-text-fill me-2"></i> <%= item.nama_layanan %>
+            </button>
+          </h2>
+          <div id="layanan<%= item.id %>" class="accordion-collapse collapse <%= idx === 0 ? 'show' : '' %>" data-bs-parent="#accordionLayanan">
+            <div class="accordion-body">
+              <p class="card-ds-desc mb-3"><%= item.deskripsi || '-' %></p>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <h6 class="mb-2" style="color:var(--forest);"><i class="bi bi-list-check"></i> Syarat</h6>
+                  <ul class="layanan-list">
+                    <% (item.syarat || '').split('\n').filter(s => s.trim()).forEach(function(s) { %>
+                      <li><%= s.trim() %></li>
+                    <% }); %>
+                    <% if (!item.syarat) { %><li class="text-muted">-</li><% } %>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <h6 class="mb-2" style="color:var(--forest);"><i class="bi bi-diagram-3-fill"></i> Prosedur</h6>
+                  <ul class="layanan-list">
+                    <% (item.prosedur || '').split('\n').filter(s => s.trim()).forEach(function(s) { %>
+                      <li><%= s.trim() %></li>
+                    <% }); %>
+                    <% if (!item.prosedur) { %><li class="text-muted">-</li><% } %>
+                  </ul>
+                </div>
+              </div>
+              <div class="d-flex gap-4 mt-3 flex-wrap">
+                <span><i class="bi bi-clock-fill" style="color:var(--gold);"></i> <strong>Waktu:</strong> <%= item.waktu || '-' %></span>
+                <span><i class="bi bi-cash" style="color:var(--gold);"></i> <strong>Biaya:</strong> <%= item.biaya || 'Gratis' %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="section-desc mx-auto mb-3">Ingin mengajukan layanan atau memiliki pengaduan? Sampaikan melalui halaman Pengaduan Masyarakat.</p>
+      <a href="/pengaduan" class="btn btn-gold px-4 py-2">Ajukan Pengaduan / Layanan <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

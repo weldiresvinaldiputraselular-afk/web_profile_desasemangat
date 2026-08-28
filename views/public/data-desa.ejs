@@ -1,0 +1,90 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Data Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Data Desa</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Kependudukan</span>
+      <h2 class="section-title">Data Penduduk Desa Semangat</h2>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-ds table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Tahun</th>
+            <th>Jumlah KK</th>
+            <th>Laki-laki</th>
+            <th>Perempuan</th>
+            <th>Total Penduduk</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (penduduk.length === 0) { %>
+            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data penduduk.</td></tr>
+          <% } %>
+          <% penduduk.forEach(function(item) { %>
+            <tr>
+              <td><strong><%= item.tahun %></strong></td>
+              <td><%= Number(item.jumlah_kk).toLocaleString('id-ID') %></td>
+              <td><%= Number(item.jumlah_laki).toLocaleString('id-ID') %></td>
+              <td><%= Number(item.jumlah_perempuan).toLocaleString('id-ID') %></td>
+              <td><strong><%= Number(item.jumlah_total).toLocaleString('id-ID') %></strong></td>
+              <td><%= item.keterangan || '-' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Keuangan Desa</span>
+      <h2 class="section-title">Ringkasan APB Desa</h2>
+      <p class="section-desc">Untuk rincian dokumen resmi APB Desa, silakan kunjungi halaman <a href="/informasi-publik">Informasi Publik</a>.</p>
+    </div>
+
+    <% const tahunList = Object.keys(apbPerTahun).sort((a,b) => b - a); %>
+    <% if (tahunList.length === 0) { %>
+      <p class="text-muted">Belum ada data APB Desa.</p>
+    <% } %>
+    <% tahunList.forEach(function(tahun) { %>
+      <h5 class="mt-4 mb-3" style="color:var(--forest-dark);"><i class="bi bi-calendar-event"></i> Tahun Anggaran <%= tahun %></h5>
+      <div class="table-responsive">
+        <table class="table table-ds table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Jenis</th>
+              <th>Kategori</th>
+              <th>Uraian</th>
+              <th class="text-end">Anggaran (Rp)</th>
+              <th class="text-end">Realisasi (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% apbPerTahun[tahun].forEach(function(row) { %>
+              <tr>
+                <td><span class="card-ds-cat"><%= row.jenis %></span></td>
+                <td><%= row.kategori || '-' %></td>
+                <td><%= row.uraian %></td>
+                <td class="text-end"><%= Number(row.jumlah_anggaran).toLocaleString('id-ID') %></td>
+                <td class="text-end"><%= Number(row.jumlah_realisasi).toLocaleString('id-ID') %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

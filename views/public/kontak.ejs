@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Kontak Kami</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Kontak</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="contact-card">
+          <i class="bi bi-geo-alt-fill"></i>
+          <h6>Alamat Kantor Desa</h6>
+          <p><%= kontak.alamat || '-' %></p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <i class="bi bi-telephone-fill"></i>
+          <h6>Telepon / WhatsApp</h6>
+          <p><%= kontak.telepon || '-' %></p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <i class="bi bi-envelope-fill"></i>
+          <h6>Email</h6>
+          <p><%= kontak.email || '-' %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="section-tag">Jam Pelayanan</span>
+        <h2 class="section-title">Kantor Desa Semangat</h2>
+        <p class="section-desc mb-4"><%= kontak.jam_pelayanan || 'Senin - Jumat, 08.00 - 15.00 WIB' %></p>
+        <ul class="footer-contact mb-4">
+          <li><i class="bi bi-geo-alt-fill"></i> <%= kontak.alamat || '-' %></li>
+          <li><i class="bi bi-telephone-fill"></i> <%= kontak.telepon || '-' %></li>
+          <li><i class="bi bi-envelope-fill"></i> <%= kontak.email || '-' %></li>
+        </ul>
+        <div class="footer-social">
+          <% if (kontak.facebook) { %><a href="<%= kontak.facebook %>" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a><% } %>
+          <% if (kontak.instagram) { %><a href="<%= kontak.instagram %>" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a><% } %>
+          <% if (kontak.youtube) { %><a href="<%= kontak.youtube %>" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a><% } %>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div id="peta-desa" style="height:420px; border-radius:16px; overflow:hidden;"
+          data-lat="<%= kontak.latitude || 1.0567 %>"
+          data-lng="<%= kontak.longitude || 109.1789 %>"
+          data-nama="Kantor Desa Semangat"
+          data-alamat="<%= kontak.alamat || '' %>"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

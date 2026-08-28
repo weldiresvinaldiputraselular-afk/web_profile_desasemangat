@@ -1,0 +1,373 @@
+<%- include('../partials/header') %>
+
+<!-- ======================= HERO / SLIDER ======================= -->
+<% if (slider && slider.length > 0) { %>
+<section class="hero-slider">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500">
+    <div class="carousel-indicators">
+      <% slider.forEach(function(s, idx) { %>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="<%= idx %>" class="<%= idx === 0 ? 'active' : '' %>" aria-current="<%= idx === 0 ? 'true' : 'false' %>" aria-label="Slide <%= idx + 1 %>"></button>
+      <% }); %>
+    </div>
+    <div class="carousel-inner">
+      <% slider.forEach(function(s, idx) { %>
+        <div class="carousel-item <%= idx === 0 ? 'active' : '' %>">
+          <div class="hero-slide" style="background-image:url('/uploads/slider/<%= s.gambar %>');">
+            <div class="hero-slide-overlay"></div>
+            <div class="container hero-slide-content">
+              <span class="hero-badge"><i class="bi bi-stars"></i> Menuju Desa Digital</span>
+              <h1><%= s.judul || ('Selamat Datang di ' + (site.nama_desa || 'Desa Semangat')) %></h1>
+              <p class="lead"><%= s.subjudul || (site.tagline || 'Website Informasi Desa & Menuju Desa Digital') %></p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="/profil" class="btn btn-gold px-4 py-2">Profil Desa <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="/pengaduan" class="btn btn-outline-light px-4 py-2">Sampaikan Pengaduan</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    <% if (slider.length > 1) { %>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    <% } %>
+  </div>
+</section>
+<% } else { %>
+<section class="hero <%= site.foto_hero ? 'has-bg-image' : '' %>" <% if (site.foto_hero) { %>style="background-image:url('/uploads/profil/<%= site.foto_hero %>');"<% } %>>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 hero-content">
+        <span class="hero-badge"><i class="bi bi-stars"></i> Menuju Desa Digital</span>
+        <h1>Selamat Datang di <span><%= site.nama_desa || 'Desa Semangat' %></span></h1>
+        <p class="lead"><%= site.tagline || 'Website Informasi Desa & Menuju Desa Digital' %>. Temukan informasi, potensi, dan layanan Desa Semangat, <%= site.kecamatan || 'Kecamatan Ledo' %>, <%= site.kabupaten || 'Kabupaten Bengkayang' %>, <%= site.provinsi || 'Kalimantan Barat' %>.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/profil" class="btn btn-gold px-4 py-2">Profil Desa <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="/pengaduan" class="btn btn-outline-light px-4 py-2">Sampaikan Pengaduan</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block text-center">
+        <i class="bi bi-tree-fill" style="font-size: 14rem; color: rgba(255,255,255,.12);"></i>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- ======================= STATISTIK ======================= -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-people-fill"></i>
+          <h3><%= Number(stats.penduduk).toLocaleString('id-ID') %></h3>
+          <p>Jumlah Penduduk</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-shop"></i>
+          <h3><%= stats.umkm %></h3>
+          <p>Pelaku UMKM</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-tree-fill"></i>
+          <h3><%= stats.wisata %></h3>
+          <p>Destinasi Wisata</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi bi-newspaper"></i>
+          <h3><%= stats.berita %></h3>
+          <p>Berita Dipublikasi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROFIL SINGKAT ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-tag">Tentang Kami</span>
+        <h2 class="section-title">Profil Singkat Desa Semangat</h2>
+        <p class="section-desc mb-4">
+          <% if (profil.sejarah) { %>
+            <%= profil.sejarah.substring(0, 380) %>...
+          <% } else { %>
+            Desa Semangat adalah desa yang berada di Kecamatan Ledo, Kabupaten Bengkayang, Kalimantan Barat.
+          <% } %>
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-rulers text-forest" style="color:var(--forest); font-size:1.3rem;"></i>
+              <div><small class="text-muted d-block">Luas Wilayah</small><strong><%= profil.luas_wilayah || '-' %></strong></div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-signpost-split-fill" style="color:var(--forest); font-size:1.3rem;"></i>
+              <div><small class="text-muted d-block">Jumlah Dusun</small><strong><%= profil.jumlah_dusun || '-' %></strong></div>
+            </div>
+          </div>
+        </div>
+        <a href="/profil" class="btn btn-forest px-4 py-2">Selengkapnya <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card-ds-img-placeholder" style="height:180px; border-radius:16px;"><i class="bi bi-house-door-fill"></i></div>
+          </div>
+          <div class="col-6 mt-5">
+            <div class="card-ds-img-placeholder" style="height:180px; border-radius:16px;"><i class="bi bi-flower1"></i></div>
+          </div>
+          <div class="col-6">
+            <div class="card-ds-img-placeholder" style="height:140px; border-radius:16px;"><i class="bi bi-water"></i></div>
+          </div>
+          <div class="col-6 mt-4">
+            <div class="card-ds-img-placeholder" style="height:140px; border-radius:16px;"><i class="bi bi-tree-fill"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SAMBUTAN KEPALA DESA ======================= -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-4">
+        <% if (site.foto_kades) { %>
+          <img src="/uploads/profil/<%= site.foto_kades %>" class="sambutan-photo" alt="<%= site.kepala_desa %>">
+        <% } else { %>
+          <div class="sambutan-photo-placeholder"><i class="bi bi-person-fill"></i></div>
+        <% } %>
+      </div>
+      <div class="col-lg-8">
+        <div class="sambutan-box">
+          <i class="bi bi-quote sambutan-quote-icon"></i>
+          <span class="section-tag">Sambutan Kepala Desa</span>
+          <p class="section-desc" style="max-width:100%;">
+            <%= site.sambutan_kades || 'Selamat datang di website resmi Desa Semangat.' %>
+          </p>
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <i class="bi bi-patch-check-fill" style="color:var(--gold); font-size:1.6rem;"></i>
+            <div class="sambutan-signature">
+              <%= site.kepala_desa || 'Kepala Desa Semangat' %>
+              <small>Kepala Desa Semangat</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BERITA TERBARU ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end section-header flex-wrap gap-3">
+      <div>
+        <span class="section-tag">Informasi Terkini</span>
+        <h2 class="section-title mb-0">Berita Terbaru</h2>
+      </div>
+      <a href="/berita" class="btn btn-outline-forest px-4">Lihat Semua Berita</a>
+    </div>
+    <div class="row g-4">
+      <% if (berita.length === 0) { %>
+        <p class="text-muted">Belum ada berita yang dipublikasikan.</p>
+      <% } %>
+      <% berita.forEach(function(item) { %>
+        <div class="col-md-4">
+          <a href="/berita/<%= item.slug %>" class="card-ds d-block text-decoration-none">
+            <% if (item.foto) { %>
+              <img src="/uploads/berita/<%= item.foto %>" class="card-ds-img" alt="<%= item.judul %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-newspaper"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <span class="card-ds-cat"><%= item.kategori %></span>
+              <h5 class="card-ds-title"><%= item.judul %></h5>
+              <p class="card-ds-meta"><i class="bi bi-calendar3"></i> <%= new Date(item.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+            </div>
+          </a>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= POTENSI DESA ======================= -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end section-header flex-wrap gap-3">
+      <div>
+        <span class="section-tag">Unggulan Desa</span>
+        <h2 class="section-title mb-0">Potensi Desa</h2>
+      </div>
+      <a href="/potensi" class="btn btn-outline-forest px-4">Lihat Semua Potensi</a>
+    </div>
+    <div class="row g-4">
+      <% potensi.forEach(function(item) { %>
+        <div class="col-md-4">
+          <div class="card-ds">
+            <% if (item.foto) { %>
+              <img src="/uploads/potensi/<%= item.foto %>" class="card-ds-img" alt="<%= item.nama %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-tree-fill"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <span class="card-ds-cat"><%= item.kategori %></span>
+              <h5 class="card-ds-title"><%= item.nama %></h5>
+              <p class="card-ds-desc"><%= (item.deskripsi || '').substring(0, 90) %>...</p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= UMKM ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end section-header flex-wrap gap-3">
+      <div>
+        <span class="section-tag">Ekonomi Kreatif</span>
+        <h2 class="section-title mb-0">UMKM Desa Semangat</h2>
+      </div>
+      <a href="/umkm" class="btn btn-outline-forest px-4">Lihat Semua UMKM</a>
+    </div>
+    <div class="row g-4">
+      <% umkm.forEach(function(item) { %>
+        <div class="col-md-4">
+          <div class="card-ds">
+            <% if (item.foto) { %>
+              <img src="/uploads/umkm/<%= item.foto %>" class="card-ds-img" alt="<%= item.nama_usaha %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-shop"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <span class="card-ds-cat"><%= item.kategori %></span>
+              <h5 class="card-ds-title"><%= item.nama_usaha %></h5>
+              <p class="card-ds-meta"><i class="bi bi-person"></i> <%= item.pemilik %></p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WISATA ======================= -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end section-header flex-wrap gap-3">
+      <div>
+        <span class="section-tag">Jelajahi</span>
+        <h2 class="section-title mb-0">Wisata Desa</h2>
+      </div>
+      <a href="/wisata" class="btn btn-outline-forest px-4">Lihat Semua Wisata</a>
+    </div>
+    <div class="row g-4">
+      <% wisata.forEach(function(item) { %>
+        <div class="col-md-4">
+          <div class="card-ds">
+            <% if (item.foto) { %>
+              <img src="/uploads/wisata/<%= item.foto %>" class="card-ds-img" alt="<%= item.nama %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-mountain"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <h5 class="card-ds-title"><%= item.nama %></h5>
+              <p class="card-ds-meta"><i class="bi bi-geo-alt"></i> <%= item.lokasi %></p>
+              <p class="card-ds-desc"><%= (item.deskripsi || '').substring(0, 80) %>...</p>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GALERI ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end section-header flex-wrap gap-3">
+      <div>
+        <span class="section-tag">Dokumentasi</span>
+        <h2 class="section-title mb-0">Galeri Kegiatan</h2>
+      </div>
+      <a href="/galeri" class="btn btn-outline-forest px-4">Lihat Semua Galeri</a>
+    </div>
+    <div class="row g-3">
+      <% galeri.forEach(function(item) { %>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="gallery-item">
+            <% if (item.foto && item.foto !== 'default-galeri.jpg') { %>
+              <img src="/uploads/galeri/<%= item.foto %>" alt="<%= item.judul %>">
+            <% } else { %>
+              <div class="ph"><i class="bi bi-image"></i></div>
+            <% } %>
+            <div class="gallery-overlay"><span><%= item.judul %></span></div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PELAYANAN ======================= -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="text-center section-header">
+      <span class="section-tag">Kemudahan Akses</span>
+      <h2 class="section-title">Layanan Administrasi Desa</h2>
+      <p class="section-desc mx-auto">Berbagai layanan administrasi yang dapat diajukan oleh masyarakat Desa Semangat.</p>
+    </div>
+    <div class="row g-4">
+      <% layanan.forEach(function(item) { %>
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+            <h6 class="card-ds-title"><%= item.nama_layanan %></h6>
+            <p class="card-ds-desc"><%= (item.deskripsi || '').substring(0, 70) %>...</p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/pelayanan" class="btn btn-forest px-4 py-2">Lihat Semua Layanan</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PETA DESA ======================= -->
+<section class="section">
+  <div class="container">
+    <div class="text-center section-header">
+      <span class="section-tag">Lokasi</span>
+      <h2 class="section-title">Peta Wilayah Desa Semangat</h2>
+      <p class="section-desc mx-auto">Temukan lokasi Kantor Desa Semangat, Kecamatan Ledo, Kabupaten Bengkayang, Kalimantan Barat.</p>
+    </div>
+    <div id="peta-desa"
+      data-lat="<%= kontakGlobal.latitude || 1.0567 %>"
+      data-lng="<%= kontakGlobal.longitude || 109.1789 %>"
+      data-nama="<%= site.nama_desa || 'Desa Semangat' %>"
+      data-alamat="<%= kontakGlobal.alamat || '' %>"></div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

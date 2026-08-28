@@ -1,0 +1,61 @@
+<%- include('../partials/admin-header') %>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h5><i class="bi bi-gear-fill me-1"></i> Pengaturan Website</h5>
+  </div>
+
+  <form action="/admin/pengaturan" method="POST" enctype="multipart/form-data" class="form-ds">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Nama Desa <span class="text-danger">*</span></label>
+        <input type="text" name="nama_desa" class="form-control" value="<%= row.nama_desa || '' %>" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Tagline Website</label>
+        <input type="text" name="tagline" class="form-control" value="<%= row.tagline || '' %>" placeholder="cth: Menuju Desa Digital, Maju, dan Mandiri">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Kecamatan</label>
+        <input type="text" name="kecamatan" class="form-control" value="<%= row.kecamatan || '' %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Kabupaten</label>
+        <input type="text" name="kabupaten" class="form-control" value="<%= row.kabupaten || '' %>">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Provinsi</label>
+        <input type="text" name="provinsi" class="form-control" value="<%= row.provinsi || '' %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Nama Kepala Desa</label>
+        <input type="text" name="kepala_desa" class="form-control" value="<%= row.kepala_desa || '' %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Logo Website</label>
+        <input type="file" name="logo" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+        <% if (row.logo) { %><img src="/uploads/profil/<%= row.logo %>" class="current-file-preview" alt="Logo saat ini"><% } %>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Sambutan Kepala Desa</label>
+        <textarea name="sambutan_kades" class="form-control" rows="5"><%= row.sambutan_kades || '' %></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Foto Kepala Desa</label>
+        <input type="file" name="foto_kades" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+        <% if (row.foto_kades) { %><img src="/uploads/profil/<%= row.foto_kades %>" class="current-file-preview" alt="Foto kades saat ini"><% } %>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Foto Background Hero (Selamat Datang)</label>
+        <input type="file" name="foto_hero" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+        <small class="text-muted d-block mt-1">Disarankan foto lanskap berukuran besar (min. 1600x900px) agar tidak pecah.</small>
+        <% if (row.foto_hero) { %><img src="/uploads/profil/<%= row.foto_hero %>" class="current-file-preview" alt="Foto hero saat ini"><% } %>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button type="submit" class="btn btn-forest px-4 py-2"><i class="bi bi-save-fill me-1"></i> Simpan Pengaturan</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

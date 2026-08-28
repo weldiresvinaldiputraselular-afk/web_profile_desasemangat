@@ -1,0 +1,53 @@
+<%- include('../partials/admin-header') %>
+
+<div class="admin-card">
+  <div class="admin-card-header">
+    <h5><i class="bi bi-telephone-fill me-1"></i> Kontak Desa</h5>
+  </div>
+
+  <form action="/admin/kontak" method="POST" class="form-ds">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label">Alamat Kantor Desa</label>
+        <textarea name="alamat" class="form-control" rows="2"><%= row.alamat || '' %></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Telepon / WhatsApp</label>
+        <input type="text" name="telepon" class="form-control" value="<%= row.telepon || '' %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" value="<%= row.email || '' %>">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Jam Pelayanan</label>
+        <input type="text" name="jam_pelayanan" class="form-control" value="<%= row.jam_pelayanan || '' %>" placeholder="cth: Senin - Jumat, 08.00 - 15.00 WIB">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Latitude (Peta)</label>
+        <input type="text" name="latitude" class="form-control" value="<%= row.latitude || '' %>" placeholder="cth: 1.0567000">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Longitude (Peta)</label>
+        <input type="text" name="longitude" class="form-control" value="<%= row.longitude || '' %>" placeholder="cth: 109.1789000">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Facebook</label>
+        <input type="text" name="facebook" class="form-control" value="<%= row.facebook || '' %>" placeholder="https://facebook.com/...">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Instagram</label>
+        <input type="text" name="instagram" class="form-control" value="<%= row.instagram || '' %>" placeholder="https://instagram.com/...">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">YouTube</label>
+        <input type="text" name="youtube" class="form-control" value="<%= row.youtube || '' %>" placeholder="https://youtube.com/...">
+      </div>
+    </div>
+    <div class="mt-4">
+      <button type="submit" class="btn btn-forest px-4 py-2"><i class="bi bi-save-fill me-1"></i> Simpan Kontak</button>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

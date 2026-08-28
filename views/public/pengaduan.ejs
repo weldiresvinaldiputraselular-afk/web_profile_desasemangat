@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Pengaduan Masyarakat</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Pengaduan</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <span class="section-tag">Sampaikan Aspirasi</span>
+        <h2 class="section-title">Form Pengaduan Masyarakat</h2>
+        <p class="section-desc mb-4">
+          Kami membuka ruang bagi masyarakat Desa Semangat untuk menyampaikan keluhan, saran, maupun aspirasi terkait pelayanan
+          dan pembangunan desa. Setiap pengaduan yang masuk akan ditindaklanjuti oleh pemerintah desa.
+        </p>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <i class="bi bi-shield-check" style="font-size:1.6rem; color:var(--gold);"></i>
+          <div><strong>Data Anda Aman</strong><p class="card-ds-meta mb-0">Data pribadi Anda hanya digunakan untuk keperluan tindak lanjut pengaduan.</p></div>
+        </div>
+        <div class="d-flex align-items-start gap-3">
+          <i class="bi bi-clock-history" style="font-size:1.6rem; color:var(--gold);"></i>
+          <div><strong>Respon Cepat</strong><p class="card-ds-meta mb-0">Pengaduan akan diproses oleh perangkat desa secepatnya.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-box form-ds">
+          <form action="/pengaduan" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                <input type="text" name="nama_pelapor" class="form-control" maxlength="100" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">No. HP / WhatsApp</label>
+                <input type="text" name="no_hp" class="form-control" maxlength="30">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" maxlength="100">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kategori Pengaduan</label>
+                <select name="kategori" class="form-select">
+                  <option value="Umum">Umum</option>
+                  <option value="Infrastruktur">Infrastruktur</option>
+                  <option value="Pelayanan">Pelayanan Administrasi</option>
+                  <option value="Lingkungan">Lingkungan</option>
+                  <option value="Sosial">Sosial &amp; Kemasyarakatan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Isi Pengaduan <span class="text-danger">*</span></label>
+                <textarea name="isi_pengaduan" class="form-control" rows="5" maxlength="3000" required placeholder="Tuliskan pengaduan atau aspirasi Anda secara jelas..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-forest px-4 py-2 w-100"><i class="bi bi-send-fill me-1"></i> Kirim Pengaduan</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Berita Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Berita</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <% if (berita.length === 0) { %>
+        <p class="text-muted text-center">Belum ada berita yang dipublikasikan.</p>
+      <% } %>
+      <% berita.forEach(function(item) { %>
+        <div class="col-md-6 col-lg-4">
+          <a href="/berita/<%= item.slug %>" class="card-ds d-block text-decoration-none">
+            <% if (item.foto) { %>
+              <img src="/uploads/berita/<%= item.foto %>" class="card-ds-img" alt="<%= item.judul %>">
+            <% } else { %>
+              <div class="card-ds-img-placeholder"><i class="bi bi-newspaper"></i></div>
+            <% } %>
+            <div class="card-ds-body">
+              <span class="card-ds-cat"><%= item.kategori %></span>
+              <h5 class="card-ds-title"><%= item.judul %></h5>
+              <p class="card-ds-meta mb-2"><i class="bi bi-calendar3"></i> <%= new Date(item.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) %> &middot; <i class="bi bi-eye"></i> <%= item.dilihat %>x</p>
+            </div>
+          </a>
+        </div>
+      <% }); %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <li class="page-item <%= i === page ? 'active' : '' %>">
+              <a class="page-link" href="/berita?page=<%= i %>"><%= i %></a>
+            </li>
+          <% } %>
+        </ul>
+      </nav>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

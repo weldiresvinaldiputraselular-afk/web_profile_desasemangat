@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Profil Desa</h1>
+    <nav class="breadcrumb-ds"><a href="/">Beranda</a> / <span class="active">Profil Desa</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <span class="section-tag">Sejarah</span>
+        <h2 class="section-title">Sejarah Desa Semangat</h2>
+        <p class="section-desc" style="max-width:100%; white-space:pre-line;"><%= profil.sejarah || 'Belum ada data sejarah desa.' %></p>
+
+        <div class="row g-4 mt-3">
+          <div class="col-md-6">
+            <div class="admin-card" style="box-shadow:var(--shadow-soft); border-radius:var(--radius-lg); padding:26px; background:var(--white);">
+              <span class="section-tag"><i class="bi bi-eye-fill"></i> Visi</span>
+              <p class="section-desc" style="max-width:100%;"><%= profil.visi || '-' %></p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="admin-card" style="box-shadow:var(--shadow-soft); border-radius:var(--radius-lg); padding:26px; background:var(--white);">
+              <span class="section-tag"><i class="bi bi-bullseye"></i> Misi</span>
+              <p class="section-desc" style="max-width:100%; white-space:pre-line;"><%= profil.misi || '-' %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="sambutan-box">
+          <h5 class="mb-3"><i class="bi bi-map-fill" style="color:var(--gold);"></i> Batas Wilayah</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Utara</span><strong class="text-end"><%= profil.batas_utara || '-' %></strong></li>
+            <li class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Selatan</span><strong class="text-end"><%= profil.batas_selatan || '-' %></strong></li>
+            <li class="d-flex justify-content-between border-bottom py-2"><span class="text-muted">Timur</span><strong class="text-end"><%= profil.batas_timur || '-' %></strong></li>
+            <li class="d-flex justify-content-between py-2"><span class="text-muted">Barat</span><strong class="text-end"><%= profil.batas_barat || '-' %></strong></li>
+          </ul>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-6">
+            <div class="stat-card">
+              <i class="bi bi-rulers"></i>
+              <h3 style="font-size:1.2rem;"><%= profil.luas_wilayah || '-' %></h3>
+              <p>Luas Wilayah</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-card">
+              <i class="bi bi-signpost-split-fill"></i>
+              <h3 style="font-size:1.2rem;"><%= profil.jumlah_dusun || '-' %></h3>
+              <p>Jumlah Dusun</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
